@@ -1,0 +1,10 @@
+{
+  "info": {"name":"Healthcare Management API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:8080"},{"key":"token","value":""}],
+  "item":[
+    {"name":"Register patient","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/auth/register","body":{"mode":"raw","raw":"{\n  \"fullName\": \"Test Patient\",\n  \"email\": \"patient@example.com\",\n  \"password\": \"StrongPass123\"\n}"}}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/auth/login","body":{"mode":"raw","raw":"{\n  \"email\": \"patient@example.com\",\n  \"password\": \"StrongPass123\"\n}"}}},
+    {"name":"List departments (public)","request":{"method":"GET","url":"{{baseUrl}}/api/departments"}},
+    {"name":"My appointments (protected)","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/appointments/mine"}}
+  ]
+}
